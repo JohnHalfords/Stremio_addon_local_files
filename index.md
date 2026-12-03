@@ -1,6 +1,6 @@
 
 
-For download, go to the [Github page](https://johnhalfords.github.io/Stremio_addon_local_files/).
+For download, go to the [Github page](https://github.com/JohnHalfords/Stremio_addon_local_files).
 
 # Stremio Local NAS Add-on
 
