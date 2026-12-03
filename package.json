@@ -1,0 +1,25 @@
+{
+  "name": "stremio-local-nas-addon",
+  "version": "4.1.0",
+  "description": "Self-hosted Stremio add-on that plays your own films and series from a NAS or local folder, with IMDb metadata, one home-screen row per library and automatic subtitles",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "stremio",
+    "stremio-addon",
+    "nas",
+    "self-hosted",
+    "media-library"
+  ],
+  "author": "John Halfords",
+  "license": "MIT",
+  "dependencies": {
+    "stremio-addon-sdk": "^1.6.0"
+  }
+}

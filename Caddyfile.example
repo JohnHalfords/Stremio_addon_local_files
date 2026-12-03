@@ -1,0 +1,43 @@
+# Example Caddyfile for the Stremio Local NAS add-on.
+#
+# Replace YOUR-HOST.example.org with your own host name and YOUR-TOKEN with a long random string:
+#     openssl rand -hex 16
+# The token is part of every URL and is the only thing that keeps strangers out, so keep it private.
+#
+# Stremio only accepts add-ons over HTTPS. Caddy gets a certificate for you automatically.
+
+# OPTIONAL: only needed when you use the DuckDNS DNS challenge. This requires a Caddy build that
+# includes the duckdns plugin. With an ordinary host name and ports 80/443 open, leave this block out.
+{
+    acme_dns duckdns {env.DUCKDNS_API_TOKEN}
+}
+
+YOUR-HOST.example.org {
+
+    # The add-on itself: manifest, catalogs, streams and subtitles.
+    # handle_path removes the /YOUR-TOKEN/addon prefix before the request reaches the add-on.
+    handle_path /YOUR-TOKEN/addon/* {
+        reverse_proxy 127.0.0.1:8005
+    }
+
+    # The files. One block per library in libraries.json.
+    # The word after /files/ must be exactly the "name" of that library, and root must be its "dir".
+    # Serve only the folders you need, never a whole disk.
+    handle_path /YOUR-TOKEN/files/films/* {
+        root * /mnt/nas/Movies
+        header Access-Control-Allow-Origin *
+        file_server
+    }
+
+    handle_path /YOUR-TOKEN/files/archive/* {
+        root * /mnt/nas/Archive
+        header Access-Control-Allow-Origin *
+        file_server
+    }
+
+    handle_path /YOUR-TOKEN/files/series/* {
+        root * /mnt/nas/Series
+        header Access-Control-Allow-Origin *
+        file_server
+    }
+}

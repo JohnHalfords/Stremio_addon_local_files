@@ -1,0 +1,5 @@
+[
+  { "name": "films",   "type": "movies", "label": "Films",   "dir": "/mnt/nas/Movies" },
+  { "name": "archive", "type": "movies", "label": "Archive", "dir": "/mnt/nas/Archive" },
+  { "name": "series",  "type": "series", "label": "Series",  "dir": "/mnt/nas/Series" }
+]

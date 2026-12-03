@@ -1,0 +1,31 @@
+# Example systemd service for the Stremio Local NAS add-on.
+# Copy it to /etc/systemd/system/nas-addon.service and replace the YOUR-... values:
+#     sudo nano /etc/systemd/system/nas-addon.service
+#     sudo systemctl daemon-reload
+#     sudo systemctl enable --now nas-addon
+# Follow the log with:  journalctl -u nas-addon -f
+
+[Unit]
+Description=Stremio Local NAS add-on
+# Wait for the network and for network mounts (a NAS share in /etc/fstab)
+After=network-online.target remote-fs.target
+
+[Service]
+# Run as an ordinary user, not as root
+User=YOUR-LINUX-USER
+WorkingDirectory=/home/YOUR-LINUX-USER/Stremio_addon_local_files
+
+# Required: the public base URL of the file server (see Caddyfile.example).
+# It ends in /files and contains your secret token.
+Environment=FILES_URL=https://YOUR-HOST.example.org/YOUR-TOKEN/files
+
+# Optional
+Environment=PORT=8005
+Environment=SCAN_MINUTES=30
+
+# Check the path of node with:  which node
+ExecStart=/usr/bin/node server.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
